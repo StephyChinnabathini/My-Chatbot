@@ -1,97 +1,668 @@
-\<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova - Interactive Chatbot</title>
 
-\<html lang="en">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
 
-\<head>
-\<meta charset="UTF-8">
-\<meta name="viewport" content="width=device-width, initial-scale=1.0">
+body {
+    background: #090d18;
+    color: #f1f5f9;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
 
-\<title>Nova - Smart Chatbot\</title>
+.chat-container {
+    width: 100%;
+    max-width: 720px;
+    height: 85vh;
+    max-height: 720px;
+    min-height: 450px;
+    background: #111827;
+    border: 1px solid #263247;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
 
-\<style>  \* {     margin: 0;     padding: 0;     box-sizing: border-box;     font-family: 'Segoe UI', Arial, sans-serif; }  body {     background: #080b14;     color: #ffffff;     min-height: 100vh;     display: flex;     justify-content: center;     align-items: center;     padding: 15px; }  .chat-container {     width: 100%;     max-width: 800px;     height: 90vh;     max-height: 750px;     background: #111827;     border: 1px solid #263147;     border-radius: 18px;     display: flex;     flex-direction: column;     overflow: hidden;     box-shadow: 0 15px 50px rgba(0,0,0,0.5); }  /\* HEADER \*/  .header {     padding: 20px 25px;     background: #151e30;     border-bottom: 1px solid #263147;     display: flex;     align-items: center;     justify-content: space-between;     gap: 10px; }  .logo {     display: flex;     align-items: center;     gap: 12px; }  .logo-icon {     width: 43px;     height: 43px;     background: linear-gradient(135deg,#7c3aed,#4f46e5);     border-radius: 12px;     display: flex;     align-items: center;     justify-content: center;     font-size: 23px; }  .logo h2 {     font-size: 21px; }  .logo p {     color: #9ca3af;     font-size: 12px;     margin-top: 3px; }  .status {     color: #4ade80;     font-size: 12px; }  .clear-btn {     background: #273249;     color: #d1d5db;     border: none;     padding: 9px 14px;     border-radius: 8px;     cursor: pointer; }  .clear-btn\:hover {     background: #374151; }  /\* CHAT AREA \*/  .chat-box {     flex: 1;     padding: 25px;     overflow-y: auto;     display: flex;     flex-direction: column;     gap: 18px; }  .welcome {     text-align: center;     margin: auto 0; }  .welcome-icon {     font-size: 45px;     margin-bottom: 15px; }  .welcome h2 {     font-size: 25px;     margin-bottom: 10px; }  .welcome p {     color: #9ca3af;     font-size: 14px;     line-height: 1.6; }  .suggestions {     display: flex;     flex-wrap: wrap;     justify-content: center;     gap: 10px;     margin-top: 25px; }  .suggestions button {     background: #1e293b;     color: #c4b5fd;     border: 1px solid #39435b;     border-radius: 20px;     padding: 10px 15px;     cursor: pointer;     font-size: 13px; }  .suggestions button\:hover {     background: #312e81; }  /\* MESSAGES \*/  .message-row {     display: flex;     gap: 10px;     align-items: flex-start;     max-width: 90%; }  .user-row {     align-self: flex-end;     flex-direction: row-reverse; }  .avatar {     min-width: 34px;     height: 34px;     background: #273249;     border-radius: 50%;     display: flex;     align-items: center;     justify-content: center; }  .user-row .avatar {     background: #4f46e5; }  .message-content {     background: #1e293b;     padding: 13px 16px;     border-radius: 13px;     color: #e5e7eb;     font-size: 14px;     line-height: 1.7;     overflow-wrap: anywhere;     white-space: pre-wrap; }  .user-row .message-content {     background: #5145cd;     color: white; }  .time {     font-size: 10px;     color: #94a3b8;     margin-top: 5px;     text-align: right; }  .typing {     color: #a78bfa;     font-size: 13px;     padding-left: 45px; }  /\* INPUT AREA \*/  .input-area {     padding: 18px 22px;     background: #151e30;     border-top: 1px solid #263147; }  .input-box {     display: flex;     gap: 10px;     background: #0f172a;     border: 1px solid #374151;     border-radius: 13px;     padding: 7px; }  .input-box input {     flex: 1;     min-width: 0;     background: transparent;     border: none;     outline: none;     color: white;     padding: 10px;     font-size: 14px; }  .input-box input::placeholder {     color: #64748b; }  .send-btn {     background: #6d4aff;     color: white;     border: none;     border-radius: 10px;     padding: 10px 20px;     cursor: pointer;     font-size: 14px; }  .send-btn\:hover {     background: #5836dc; }  .footer {     text-align: center;     font-size: 11px;     color: #64748b;     margin-top: 10px; }  /\* SCROLLBAR \*/  .chat-box::-webkit-scrollbar {     width: 5px; }  .chat-box::-webkit-scrollbar-thumb {     background: #374151;     border-radius: 10px; }  @media(max-width: 500px) {      .chat-container {         height: 95vh;     }      .header {         padding: 15px;     }      .chat-box {         padding: 15px;     }      .logo h2 {         font-size: 17px;     }      .message-row {         max-width: 100%;     }  }  \</style>
+/* HEADER */
 
-\</head>
+.header {
+    height: 75px;
+    padding: 0 22px;
+    background: #151e2e;
+    border-bottom: 1px solid #263247;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    gap: 10px;
+}
 
-\<body>
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
 
-\<div class="chat-container">
+.logo {
+    width: 40px;
+    height: 40px;
+    background: #6952e8;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
 
-```
-<div class="header">
+.brand h2 {
+    font-size: 19px;
+    font-weight: 600;
+}
 
-    <div class="logo">
+.brand p {
+    color: #94a3b8;
+    font-size: 11px;
+    margin-top: 4px;
+}
 
-        <div class="logo-icon">✦</div>
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
 
-        <div>
-            <h2>Nova AI</h2>
-            <p>Your Smart Virtual Assistant</p>
+.status {
+    color: #4ade80;
+    font-size: 12px;
+}
+
+.clear-btn {
+    background: #253148;
+    color: #cbd5e1;
+    border: 1px solid #35425b;
+    padding: 9px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.clear-btn:hover {
+    background: #35425b;
+}
+
+/* CHAT AREA */
+
+.chat-box {
+    flex: 1;
+    padding: 25px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.welcome {
+    margin: auto;
+    text-align: center;
+    max-width: 460px;
+    width: 100%;
+}
+
+.welcome-icon {
+    width: 65px;
+    height: 65px;
+    background: #222044;
+    border: 1px solid #413b77;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    margin: 0 auto 20px;
+}
+
+.welcome h1 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 24px;
+}
+
+.suggestions button {
+    background: #1c2639;
+    color: #c4b5fd;
+    border: 1px solid #34415b;
+    border-radius: 9px;
+    padding: 11px 14px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.suggestions button:hover {
+    background: #30285d;
+}
+
+/* MESSAGE DESIGN */
+
+.message-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    max-width: 85%;
+}
+
+.user-row {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.avatar {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    background: #273249;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-row .avatar {
+    background: #5145cd;
+}
+
+.message-content {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 12px 15px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.user-row .message-content {
+    background: #5145cd;
+    color: white;
+}
+
+.time {
+    font-size: 10px;
+    color: #94a3b8;
+    margin-top: 5px;
+    text-align: right;
+}
+
+.typing {
+    color: #a78bfa;
+    font-size: 12px;
+    padding-left: 43px;
+}
+
+/* INPUT AREA */
+
+.input-area {
+    padding: 16px 20px;
+    background: #151e2e;
+    border-top: 1px solid #263247;
+    flex-shrink: 0;
+}
+
+.input-box {
+    display: flex;
+    align-items: center;
+    background: #0c1423;
+    border: 1px solid #35425b;
+    border-radius: 12px;
+    padding: 5px;
+    gap: 8px;
+}
+
+.input-box:focus-within {
+    border-color: #7863ed;
+}
+
+.input-box input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    padding: 12px;
+    font-size: 14px;
+}
+
+.input-box input::placeholder {
+    color: #64748b;
+}
+
+.send-btn {
+    background: #6952e8;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.send-btn:hover {
+    background: #5841d0;
+}
+
+.send-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 10px;
+    margin-top: 10px;
+}
+
+.chat-box::-webkit-scrollbar {
+    width: 5px;
+}
+
+.chat-box::-webkit-scrollbar-thumb {
+    background: #35425b;
+    border-radius: 10px;
+}
+
+/* MOBILE */
+
+@media(max-width: 500px) {
+    body {
+        padding: 8px;
+    }
+
+    .chat-container {
+        height: 94vh;
+    }
+
+    .header {
+        padding: 0 12px;
+    }
+
+    .header-right {
+        gap: 8px;
+    }
+
+    .status {
+        display: none;
+    }
+
+    .brand h2 {
+        font-size: 16px;
+    }
+
+    .clear-btn {
+        padding: 8px;
+        font-size: 11px;
+    }
+
+    .chat-box {
+        padding: 15px;
+    }
+
+    .message-row {
+        max-width: 95%;
+    }
+
+    .input-area {
+        padding: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="chat-container">
+
+    <header class="header">
+
+        <div class="brand">
+            <div class="logo">✦</div>
+            <div>
+                <h2>Nova</h2>
+                <p>Interactive Virtual Assistant</p>
+            </div>
         </div>
 
-    </div>
+        <div class="header-right">
+            <span class="status">● Online</span>
+            <button class="clear-btn" onclick="clearChat()">Clear Chat</button>
+        </div>
 
-    <div>
-        <div class="status">● Online</div>
-        <button class="clear-btn" onclick="clearChat()">Clear Chat</button>
-    </div>
+    </header>
 
-</div>
+    <main class="chat-box" id="chatBox">
 
+        <div class="welcome" id="welcome">
 
-<div class="chat-box" id="chatBox">
+            <div class="welcome-icon">🤖</div>
 
-    <div class="welcome" id="welcome">
+            <h1>Hello! I'm Nova.</h1>
 
-        <div class="welcome-icon">🤖</div>
+            <p>
+                I'm your virtual assistant.
+                Ask me a question or choose a topic below
+                to start a conversation.
+            </p>
 
-        <h2>Hello! I'm Nova.</h2>
+            <div class="suggestions">
+                <button onclick="quickMessage('Hello')">👋 Say Hello</button>
+                <button onclick="quickMessage('What is JavaScript?')">💻 JavaScript</button>
+                <button onclick="quickMessage('What is HTML?')">📚 HTML</button>
+                <button onclick="quickMessage('Give me motivation')">✨ Motivation</button>
+            </div>
 
-        <p>
-            Your friendly virtual assistant.<br>
-            Ask me questions and let's have a conversation!
+        </div>
+
+    </main>
+
+    <footer class="input-area">
+
+        <div class="input-box">
+
+            <input
+                type="text"
+                id="userInput"
+                placeholder="Message Nova..."
+                autocomplete="off"
+            >
+
+            <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+                ➤ Send
+            </button>
+
+        </div>
+
+        <p class="footer">
+            Built with HTML, CSS and JavaScript · No API required
         </p>
 
+    </footer>
+
+</div>
+
+<script>
+
+const chatBox = document.getElementById("chatBox");
+const userInput = document.getElementById("userInput");
+const sendBtn = document.getElementById("sendBtn");
+
+let isTyping = false;
+
+function getTime() {
+    return new Date().toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+}
+
+function addMessage(message, type) {
+
+    const row = document.createElement("div");
+
+    row.className = "message-row " +
+        (type === "user" ? "user-row" : "bot-row");
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = type === "user" ? "👤" : "🤖";
+
+    const content = document.createElement("div");
+
+    const text = document.createElement("div");
+    text.className = "message-content";
+    text.textContent = message;
+
+    const time = document.createElement("div");
+    time.className = "time";
+    time.textContent = getTime();
+
+    content.appendChild(text);
+    content.appendChild(time);
+
+    row.appendChild(avatar);
+    row.appendChild(content);
+
+    chatBox.appendChild(row);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function getBotResponse(message) {
+
+    let text = message.toLowerCase().trim();
+
+    if (/^(hi|hello|hey|hii|hai)[!. ]*$/.test(text)) {
+        return "Hello! 😊 Welcome to Nova. How can I help you today?";
+    }
+
+    if (/how are you/.test(text)) {
+        return "I'm doing great! Thank you for asking. How are you?";
+    }
+
+    if (/who are you|your name/.test(text)) {
+        return "I'm Nova, your friendly virtual assistant! I'm built using HTML, CSS and JavaScript.";
+    }
+
+    if (/who made you|who created you/.test(text)) {
+        return "I was created using HTML, CSS and JavaScript without using any external API.";
+    }
+
+    if (/thank/.test(text)) {
+        return "You're welcome! 😊 Happy to help.";
+    }
+
+    if (/^(bye|goodbye)[!. ]*$/.test(text)) {
+        return "Goodbye! Have a wonderful day. 👋";
+    }
+
+    if (text.includes("javascript")) {
+        return "JavaScript is a programming language that makes websites interactive. It is used for dynamic content, animations, events and web applications.";
+    }
+
+    if (text.includes("html")) {
+        return "HTML stands for HyperText Markup Language. It provides the structure of web pages using elements such as headings, paragraphs, images and links.";
+    }
+
+    if (text.includes("css")) {
+        return "CSS stands for Cascading Style Sheets. It controls the design of websites, including colors, fonts, layouts and spacing.";
+    }
+
+    if (text.includes("python")) {
+        return "Python is a high-level programming language known for its simple syntax. It is used in AI, automation, data science and web development.";
+    }
+
+    if (text.includes("java programming") || text.includes("java language")) {
+        return "Java is an object-oriented programming language used in enterprise applications, backend development and Android applications.";
+    }
+
+    if (text.includes("artificial intelligence") || /\bai\b/.test(text)) {
+        return "Artificial Intelligence is a field of computer science that enables machines to perform tasks involving learning, reasoning and decision-making.";
+    }
+
+    if (text.includes("machine learning")) {
+        return "Machine Learning is a branch of AI that allows computers to learn patterns from data and make predictions.";
+    }
+
+    if (text.includes("programming")) {
+        return "Programming means writing instructions that a computer can execute. Python, Java, C and JavaScript are popular programming languages.";
+    }
+
+    if (text.includes("technology")) {
+        return "Technology uses scientific knowledge to solve problems. AI, robotics, cloud computing and cybersecurity are important technology fields.";
+    }
+
+    if (text.includes("internet")) {
+        return "The Internet is a worldwide network that connects computers and devices, allowing information to be shared globally.";
+    }
+
+    if (text.includes("capital of india")) {
+        return "New Delhi is the capital of India. 🇮🇳";
+    }
+
+    if (text.includes("largest planet")) {
+        return "Jupiter is the largest planet in our solar system. 🪐";
+    }
+
+    if (text.includes("how many planets")) {
+        return "There are eight recognised planets in our solar system.";
+    }
+
+    if (text.includes("motivation") || text.includes("motivate")) {
+        return "Believe in yourself! Every small step matters. Stay consistent, learn from mistakes and keep moving towards your goals. 🌟";
+    }
+
+    if (text.includes("joke")) {
+        return "Why do programmers prefer dark mode? Because light attracts bugs! 😂";
+    }
+
+    if (text.includes("interview")) {
+        return "Prepare your self-introduction, technical fundamentals, communication skills and project explanations. Practise answering common HR questions too!";
+    }
+
+    if (text.includes("exam") || text.includes("study")) {
+        return "Create a realistic timetable, focus on one topic at a time, practise questions and revise regularly. Consistency is the key to learning!";
+    }
+
+    if (text.includes("hobby") || text.includes("hobbies")) {
+        return "Reading, travelling, painting, photography and music are wonderful hobbies. What do you enjoy doing?";
+    }
+
+    if (text.includes("sad") || text.includes("upset")) {
+        return "I'm sorry you're feeling that way. ❤️ Take a little break and remember that difficult moments don't last forever.";
+    }
+
+    if (text.includes("weather")) {
+        return "I cannot access live weather information, but I hope you're having a lovely day!";
+    }
+
+    if (text.includes("time")) {
+        return "The current time is " + getTime() + ".";
+    }
+
+    if (text.includes("date")) {
+        return "Today's date is " + new Date().toLocaleDateString() + ".";
+    }
+
+    return "I don't have an answer for that question yet. I can answer questions about programming, technology, education and general knowledge. Please try asking about one of these topics. 😊";
+}
+
+function quickMessage(message) {
+    userInput.value = message;
+    sendMessage();
+}
+
+function sendMessage() {
+
+    let message = userInput.value.trim();
+
+    if (message === "" || isTyping) {
+        return;
+    }
+
+    const welcome = document.getElementById("welcome");
+
+    if (welcome) {
+        welcome.remove();
+    }
+
+    addMessage(message, "user");
+
+    userInput.value = "";
+
+    isTyping = true;
+    sendBtn.disabled = true;
+
+    const typing = document.createElement("div");
+    typing.className = "typing";
+    typing.id = "typing";
+    typing.textContent = "Nova is typing...";
+
+    chatBox.appendChild(typing);
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    setTimeout(function() {
+
+        typing.remove();
+
+        const response = getBotResponse(message);
+
+        addMessage(response, "bot");
+
+        isTyping = false;
+        sendBtn.disabled = false;
+
+        userInput.focus();
+
+    }, 700);
+}
+
+function clearChat() {
+
+    chatBox.innerHTML = "";
+
+    const welcomeScreen = document.createElement("div");
+
+    welcomeScreen.className = "welcome";
+    welcomeScreen.id = "welcome";
+
+    welcomeScreen.innerHTML = `
+        <div class="welcome-icon">🤖</div>
+        <h1>Hello again!</h1>
+        <p>Your conversation has been cleared.<br>What would you like to talk about?</p>
+
         <div class="suggestions">
-
             <button onclick="quickMessage('Hello')">👋 Say Hello</button>
-
             <button onclick="quickMessage('What is JavaScript?')">💻 JavaScript</button>
-
-            <button onclick="quickMessage('Give me a motivation quote')">✨ Motivation</button>
-
             <button onclick="quickMessage('What is HTML?')">📚 HTML</button>
-
+            <button onclick="quickMessage('Give me motivation')">✨ Motivation</button>
         </div>
+    `;
 
-    </div>
+    chatBox.appendChild(welcomeScreen);
+}
 
-</div>
+userInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        sendMessage();
+    }
+});
 
+</script>
 
-<div class="input-area">
-
-    <div class="input-box">
-
-        <input
-            type="text"
-            id="userInput"
-            placeholder="Ask Nova anything..."
-            autocomplete="off"
-        >
-
-        <button class="send-btn" onclick="sendMessage()">➤ Send</button>
-
-    </div>
-
-    <div class="footer">
-        Nova uses predefined JavaScript responses. No API required.
-    </div>
-
-</div>
-```
-
-\</div>
-
-\<script>  const chatBox = document.getElementById("chatBox"); const userInput = document.getElementById("userInput"); const welcome = document.getElementById("welcome");  let conversation = [];   function getTime() {      return new Date().toLocaleTimeString([], {         hour: "2-digit",         minute: "2-digit"     });  }   function addMessage(message, type) {      if (welcome) {         welcome.style.display = "none";     }      const row = document.createElement("div");      row\.className = "message-row " +         (type === "user" ? "user-row" : "bot-row");      const avatar = document.createElement("div");      avatar.className = "avatar";      avatar.textContent = type === "user" ? "👤" : "🤖";      const content = document.createElement("div");      const text = document.createElement("div");      text.className = "message-content";      text.textContent = message;      const time = document.createElement("div");      time.className = "time";      time.textContent = getTime();      content.appendChild(text);     content.appendChild(time);      row\.appendChild(avatar);     row\.appendChild(content);      chatBox.appendChild(row);      chatBox.scrollTop = chatBox.scrollHeight;  }   function getBotResponse(message) {      let text = message.toLowerCase().trim();      // GREETINGS      if (/^(hi|hello|hey|hii|hai|good morning|good afternoon|good evening)[!. ]\*$/.test(text)) {         return "Hello! 😊 Welcome to Nova. How can I help you today?";     }      // IDENTITY      if (/^(who are you|what is your name|your name|introduce yourself)[?.! ]\*$/.test(text)) {         return "I'm Nova, your virtual assistant! 🤖 I'm built using HTML, CSS and JavaScript. I'm here to answer questions and have conversations with you.";     }      // HOW ARE YOU      if (text.includes("how are you")) {         return "I'm doing great! Thanks for asking. 😊 How are you?";     }      // CREATOR      if (text.includes("who created you") || text.includes("who made you")) {         return "I was created using HTML, CSS and JavaScript. My responses are powered by predefined JavaScript logic.";     }      // THANKS      if (/\b(thank|thanks|thank you)\b/.test(text)) {         return "You're very welcome! ❤️ I'm always happy to help.";     }      // GOODBYE      if (/\b(bye|goodbye|see you)\b/.test(text)) {         return "Goodbye! 👋 It was nice talking to you. Have a wonderful day!";     }      // PROGRAMMING      if (text.includes("javascript") || text.includes("js language")) {         return "JavaScript is a programming language used to create interactive and dynamic websites. It can handle user actions, animations, forms and much more.";     }      if (text.includes("html")) {         return "HTML stands for HyperText Markup Language. It provides the basic structure of a website using elements such as headings, paragraphs, images and links.";     }      if (text.includes("css")) {         return "CSS stands for Cascading Style Sheets. It controls the appearance of websites, including colors, layouts, fonts, spacing and animations.";     }      if (text.includes("python")) {         return "Python is a high-level, beginner-friendly programming language. It is widely used in automation, web development, data science and artificial intelligence.";     }      if (text.includes("java programming") || text.includes("java language")) {         return "Java is an object-oriented programming language. It is commonly used for enterprise applications, Android development and backend systems.";     }      if (text.includes("programming")) {         return "Programming is the process of writing instructions that computers can execute. Popular programming languages include Python, Java, JavaScript and C++.";     }      // TECHNOLOGY      if (text.includes("artificial intelligence") || text.includes("what is ai") || text.includes(" ai ")) {         return "Artificial Intelligence (AI) is a technology that enables machines to perform tasks that normally require human intelligence, such as learning, reasoning and understanding language.";     }      if (text.includes("machine learning")) {         return "Machine Learning is a branch of AI that allows computers to learn patterns from data and make predictions without being explicitly programmed for every task.";     }      if (text.includes("technology")) {         return "Technology involves using scientific knowledge to solve problems. AI, robotics, cloud computing and cybersecurity are some exciting technology fields.";     }      if (text.includes("internet")) {         return "The Internet is a global network that connects computers and devices, allowing people to share information and communicate worldwide.";     }      // EDUCATION      if (text.includes("what is education") || text.includes("importance of education")) {         return "Education helps people gain knowledge, develop skills and build a better future. Learning continuously is important for personal and professional growth.";     }      if (text.includes("exam") || text.includes("examination")) {         return "Prepare a study timetable, revise important topics, practise questions and take enough breaks. Consistency is more important than studying everything at once!";     }      if (text.includes("interview")) {         return "For interviews, prepare your self-introduction, technical fundamentals, communication skills and common HR questions. Practise explaining your projects clearly.";     }      // GENERAL KNOWLEDGE      if (text.includes("capital of india")) {         return "New Delhi is the capital of India. 🇮🇳";     }      if (text.includes("largest planet")) {         return "Jupiter is the largest planet in our solar system. 🪐";     }      if (text.includes("how many planets")) {         return "There are eight recognised planets in our solar system.";     }      if (text.includes("who is the president of india")) {         return "Droupadi Murmu is the President of India.";     }      // PERSONALITY AND CASUAL CONVERSATION      if (text.includes("motivation") || text.includes("motivate")) {         return "Believe in yourself! Every expert was once a beginner. Keep learning, keep growing and never give up on your dreams. 🌟";     }      if (text.includes("sad") || text.includes("feeling low")) {         return "I'm sorry you're feeling low. ❤️ Take a deep breath. Remember that one difficult day doesn't define your entire life.";     }      if (text.includes("joke")) {         return "Why do programmers prefer dark mode? Because light attracts bugs! 😂";     }      if (text.includes("hobby") || text.includes("hobbies")) {         return "Some wonderful hobbies include reading, travelling, painting, photography, gardening and learning new skills. What do you enjoy doing?";     }      if (text.includes("weather")) {         return "I can't access live weather information, but I hope it's a beautiful day where you are! ☀️";     }      if (text.includes("time")) {         return "The current time is " + getTime() + ".";     }      if (text.includes("date")) {         return "Today's date is " + new Date().toLocaleDateString() + ".";     }      // UNKNOWN QUESTIONS      return "I'm sorry, I don't have an answer for that question yet. 😅 I can help with programming, technology, education and general knowledge. Could you try asking in a different way?";  }   function showTyping() {      const typing = document.createElement("div");      typing.className = "typing";      typing.id = "typing";      typing.textContent = "Nova is typing...";      chatBox.appendChild(typing);      chatBox.scrollTop = chatBox.scrollHeight;  }   function sendMessage() {      let message = userInput.value.trim();      if (message === "") {         return;     }      addMessage(message, "user");      conversation.push({         user: message     });      userInput.value = "";      const sendButton = document.querySelector(".send-btn");      sendButton.disabled = true;      showTyping();      setTimeout(function() {          document.getElementById("typing").remove();          let response = getBotResponse(message);          addMessage(response, "bot");          conversation.push({             bot: response         });          sendButton.disabled = false;          userInput.focus();      }, 700);  }   function quickMessage(message) {      userInput.value = message;      sendMessage();  }   function clearChat() {      chatBox.innerHTML = "";      conversation = [];      const welcomeScreen = document.createElement("div");      welcomeScreen.className = "welcome";      welcomeScreen.innerHTML = \`         \<div class="welcome-icon">🤖\</div>         \<h2>Hello again!\</h2>         \<p>Your conversation has been cleared.\<br>What would you like to talk about?\</p>         \<div class="suggestions">             \<button onclick="quickMessage('Hello')">👋 Say Hello\</button>             \<button onclick="quickMessage('What is JavaScript?')">💻 JavaScript\</button>             \<button onclick="quickMessage('Give me a motivation quote')">✨ Motivation\</button>             \<button onclick="quickMessage('What is HTML?')">📚 HTML\</button>         \</div>     \`;      chatBox.appendChild(welcomeScreen);  }   userInput.addEventListener("keydown", function(event) {      if (event.key === "Enter") {         sendMessage();     }  });  \</script>
-
-\</body> \</html>
+</body>
+</html>

@@ -1,0 +1,160 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #10121b;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.chat-container {
+    width: 100%;
+    max-width: 750px;
+    height: 85vh;
+    background: #191c29;
+    border: 1px solid #303447;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+header {
+    padding: 22px;
+    background: #202436;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #303447;
+}
+
+header h1 {
+    font-size: 24px;
+    color: #a78bfa;
+}
+
+header p {
+    color: #a5a9ba;
+    margin-top: 5px;
+}
+
+button {
+    background: #7655db;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #6242c5;
+}
+
+#chatBox {
+    flex: 1;
+    padding: 25px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.welcome {
+    text-align: center;
+    margin: auto;
+    color: #c5c8d5;
+}
+
+.welcome h2 {
+    color: #a78bfa;
+    margin-bottom: 10px;
+}
+
+.message {
+    max-width: 80%;
+    padding: 13px 16px;
+    border-radius: 13px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.user {
+    align-self: flex-end;
+    background: #7655db;
+    color: white;
+}
+
+.bot {
+    align-self: flex-start;
+    background: #292e40;
+    color: #f1f1f5;
+}
+
+.error {
+    color: #ff8c8c;
+}
+
+#chatForm {
+    display: flex;
+    gap: 10px;
+    padding: 18px;
+    background: #202436;
+    border-top: 1px solid #303447;
+}
+
+#userInput {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #41475d;
+    border-radius: 10px;
+    outline: none;
+    background: #151827;
+    color: white;
+    font-size: 15px;
+}
+
+#userInput:focus {
+    border-color: #a78bfa;
+}
+
+#userInput::placeholder {
+    color: #85899b;
+}
+
+.footer-text {
+    text-align: center;
+    padding: 10px;
+    color: #85899b;
+    font-size: 12px;
+}
+
+@media (max-width: 500px) {
+    .chat-container {
+        height: 92vh;
+    }
+
+    header {
+        padding: 15px;
+    }
+
+    #chatBox {
+        padding: 15px;
+    }
+
+    .message {
+        max-width: 92%;
+    }
+}

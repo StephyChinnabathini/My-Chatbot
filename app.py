@@ -3,9 +3,11 @@ from flask import Flask, render_template, request, jsonify
 from google import genai
 from dotenv import load_dotenv
 from pathlib import Path
+from flask_cors import CORS
 import os
 
 app = Flask(__name__)
+CORS(app)
 
 # Load API key from .env
 BASE_DIR = Path(__file__).resolve().parent

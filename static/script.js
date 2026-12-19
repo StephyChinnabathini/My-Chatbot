@@ -36,7 +36,7 @@ chatForm.addEventListener("submit", async function(event) {
     const loadingMessage = addMessage("Thinking...", "bot");
 
     try {
-        const response = await fetch("/chat", {
+        const response = await fetch("https://my-chatbot-6h2k.onrender.com/chat", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
